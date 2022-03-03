@@ -26,7 +26,7 @@ Notes:
   is the same as the reference genome. The VCF file should have _all_ of the
   expected variants.
 * The `FILTER` column is used to mark dropped amplicons or unsure regions
-  (see example below). Any other filters are ignored (in particular, you
+  (see examples below). Any other filters are ignored (in particular, you
   do not need `PASS` in the `FILTER` column).
 
 ### SNPs
