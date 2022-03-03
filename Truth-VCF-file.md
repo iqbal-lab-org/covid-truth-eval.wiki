@@ -21,39 +21,46 @@ The type of "truth" variants are listed below, with example VCF file lines.
 
 ## Variants in the VCF file
 
+Notes:
+* It is assumed that any position that is not in the truth VCF file 
+  is the same as the reference genome. The VCF file should have _all_ of the
+  expected variants.
+* The `FILTER` column is used to mark dropped amplicons or unsure regions
+  (see example below). Any other filters are ignored (in particular, you
+  do not need `PASS` in the `FILTER` column).
 
 ### SNPs
 
 A "normal" SNP, saying that the truth is a `T` at position 100 instead of a `C`:
 ```
-MN908947.3  100  .  C  T  .  PASS  .  GT  1/1
+MN908947.3  100  .  C  T  .  .  .  GT  1/1
 ```
 
 In most cases, the `GT` field must be used to indicate the truth allele.
 If the `GT` is `0/0` then the line of the VCF file will be ignored, eg:
 ```
-MN908947.3  100  .  C  T  .  PASS  .  GT  0/0
+MN908947.3  100  .  C  T  .  .  .  GT  0/0
 ```
 
 SNPs are allowed to be heterozygous, inferred from the `GT` value. Examples:
 ```
-MN908947.3  100  .  C  T    .  PASS  .  GT  0/1
-MN908947.3  200  .  T  C,G  .  PASS  .  GT  1/2
+MN908947.3  100  .  C  T    .  .  .  GT  0/1
+MN908947.3  200  .  T  C,G  .  .  .  GT  1/2
 ```
 
 ### Indels
 
 A "normal" insertion or deletion:
 ```
-MN908947.3  100  .  CG C   .  PASS  .  GT  1/1
-MN908947.3  200  .  T  TAA .  PASS  .  GT  1/1
+MN908947.3  100  .  CG C   .  .  .  GT  1/1
+MN908947.3  200  .  T  TAA .  .  .  GT  1/1
 ```
 
 Indels are not allowed to be heterozygous. If you try then an error will
 be thrown. Examples:
 ```
-MN908947.3  100  .  CG C    .  PASS  .  GT  0/1
-MN908947.3  200  .  T  TAA  .  PASS  .  GT  0/1
+MN908947.3  100  .  CG C    .  .  .  GT  0/1
+MN908947.3  200  .  T  TAA  .  .  .  GT  0/1
 ```
 
 ### Dropped amplicon
