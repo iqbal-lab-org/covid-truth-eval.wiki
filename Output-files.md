@@ -1,5 +1,3 @@
-WARNING: this is under construction, and incomplete.
-
 # Overview
 
 There are three output files:
@@ -139,7 +137,7 @@ Ref_pos  Ref  Truth  Consensus  Truth_category   Consensus_category
 ```
 
 
-## Summary results table
+# Summary results table
 
 A summary of the `per_position.tsv` output is written to the file `results.tsv`
 in tab-delimited format, and also in JSON format in `results.json`.
