@@ -82,4 +82,35 @@ The consensus categories are:
 * `No_call_genome_ends`: depending on the method used to generate the consensus, the consensus
   may not begin at the start of the first amplicon, or finish at the end of the
   last amplicon. Such positions are classified as `No_call_genome_ends`, instead
-  of calling them a deletion.
+  of calling them a deletion. The character `e` is used in the output file.
+
+## Example per-position output
+
+Below is an example `per_position.tsv` file, on a made up tiny genome.
+It has most of the examples
+you would expect to see in a real run on the full SARS-CoV-2 genome.
+Its amplicon scheme sequences from position 5 to 30, so those are the
+coordinates in the output file.
+
+```
+Ref_pos  Ref  Truth  Consensus  Truth_category  Consensus_category
+5        A    A      e          True_ref        No_call_genome_ends
+6        C    C      e          True_ref        No_call_genome_ends
+7        G    G      G          True_ref        Called_ref
+8        G    G      G          True_ref        Called_ref
+9        C    A      A          SNP_true_alt    Called_correct_alt
+10       T    T      Y          True_ref        Called_wrong_IUPAC
+11       A    A      A          True_ref        Called_ref
+12       T    T      -          True_ref        Called_wrong_indel
+13       C    C      C          True_ref        Called_ref
+14       A    A      A          True_ref        Called_ref
+15       -    -      C          True_ref        Called_wrong_indel
+15       -    -      C          True_ref        Called_wrong_indel
+15       C    C      C          True_ref        Called_ref
+16       A    A      A          True_ref        Called_ref
+17       A    N      A          Unknown_truth   Called_ref
+18       C    G      C          SNP_true_alt    Called_ref
+19       A    T      G          SNP_true_alt    Called_wrong_alt
+29       G    C      N          SNP_true_alt    Called_N
+... to be completed ...    
+```
