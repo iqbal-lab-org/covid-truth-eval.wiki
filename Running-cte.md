@@ -61,9 +61,10 @@ The output directory `out` contains the files/directories:
   one named using the `name` column from `manifest.tsv`. It is the
   result of running `cte` on that consensus, ie equivalent to
   running `cte eval_one_run`.
-* `results.tsv`, `results.json` - the results summed across all
+* `results.tsv` - the results summed across all
   of the input consensus sequences. It is the same format
   as a per-consensus `results.tsv` file.
 * `results_per_run.tsv` - the results of each individual run.
   This is the same format as the per-consensus `results.tsv`,
-  but with an extra `name` column.
+  but with an extra `name` column. The same information is also
+  written to `results_per_run.json`.
