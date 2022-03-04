@@ -54,8 +54,8 @@ The possible truth categories are:
 * `True_ref`: the reference and truth bases are the same
 * `SNP_true_alt`: the truth base is different from the reference, and is one of `A`, `C`, `G`, `T`.
 * `SNP_true_mixed`: the truth base is different from the reference,
-  and is a heterozygous call - one of the ambiguous IUPAC codes
-  `B`, `D`, `H`, `K`, `M`, `R`, `S`, `V`, `W`, `Y`. 
+  and is a heterozygous call - one of the ambiguous heterozygous IUPAC codes
+  `K`, `M`, `R`, `S`, `W`, `Y`. 
 * `Unknown_truth`: the truth is unknown, for which we use `N`.
 * `True_indel`: there should be an insertion or deletion, which
   means either the reference or truth base will be `-`.
@@ -65,7 +65,21 @@ The possible truth categories are:
 
 The consensus categories are:
 
-... to be completed.
-
-
-
+* `Called_ref`: the consensus base is the same as the reference
+* `Called_correct_alt`: the truth is a homozygous SNP or indel and the consensus called it correctly
+* `Called_wrong_alt`: the consensus has an incorrect homozygous SNP
+* `Called_N`: the consensus called an `N`
+* `Called_correct_IUPAC`: the consensus correctly called a heterozygous SNP
+* `Called_wrong_IUPAC`: the consensus incorrectly called a heterozygous SNP
+* `Called_wrong_indel`: the consensus incorrectly called an indel
+* `Dropped_amplicon`: the consensus looks like a dropped amplicon. This is determined
+  by inspecting all runs of `N`s in the consensus sequence.
+  If such a run covers an amplicon, then the `N`s at the 
+  amplicon position are replaced with `Z`, which is used to denote a dropped amplicon.
+* `Called_other`: when the truth is not known (`Unknown _truth`), this consensus
+  category is used (except when the category is `Dropped_amplicon`, `No_call_genome_ends`,
+  or called `N`).
+* `No_call_genome_ends`: depending on the method used to generate the consensus, the consensus
+  may not begin at the start of the first amplicon, or finish at the end of the
+  last amplicon. Such positions are classified as `No_call_genome_ends`, instead
+  of calling them a deletion.
