@@ -49,7 +49,7 @@ consensus2   truth2.vcf   cons2.fasta     COVID-ARTIC-V3
 ```
 
 The `name` must be unique within the file, and also be "filesystem friendly" -
-the output files are put in a directories named using the `name` column.
+the output files are put in directories named using the `name` column.
 
 Run the batch with this command:
 ```
