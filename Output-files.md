@@ -115,7 +115,7 @@ Ref_pos  Ref  Truth  Consensus  Truth_category   Consensus_category
 24       G    G      G          True_ref         Called_ref
 25       A    A      A          True_ref         Called_ref
 26       A    A      A          True_ref         Called_ref
-27       A    Z      Z          Dropped_amplicon Dropped_amplicon
+27       A    Z      G          Dropped_amplicon Called_other
 28       G    Z      Z          Dropped_amplicon Dropped_amplicon
 29       C    Z      Z          Dropped_amplicon Dropped_amplicon
 30       T    Z      Z          Dropped_amplicon Dropped_amplicon
